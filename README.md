@@ -1,5 +1,4 @@
 zeroschool first commit
-# Урок 2: запрос к сайту через requests
 
 ## Что это
 
