@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+reminders.db
+reminders.db-wal
+reminders.db-shm
+reminders.log
+build/
+dist/
+*.spec
