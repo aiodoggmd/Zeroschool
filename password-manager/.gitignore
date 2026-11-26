@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+passwords.db
+passwords.db-wal
+passwords.db-shm
+.key
