@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Чек {{ invoice_id }}</title>
+<style>
+  @page {
+    size: A4;
+    margin: 20mm;
+  }
+  body {
+    font-family: "DejaVu Sans", "Segoe UI", Arial, sans-serif;
+    color: #1a1a1a;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  h1 {
+    font-size: 24px;
+    text-align: center;
+    margin-bottom: 4px;
+  }
+  .meta {
+    text-align: center;
+    color: #555;
+    margin-top: 0;
+  }
+  .info {
+    margin-top: 24px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 24px;
+  }
+  th, td {
+    border: 1px solid #333;
+    padding: 8px 10px;
+    text-align: center;
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+  }
+  th {
+    background: #f0f0f0;
+  }
+  .total {
+    text-align: right;
+    font-size: 18px;
+    font-weight: bold;
+    margin-top: 16px;
+  }
+  .footer {
+    margin-top: 48px;
+    text-align: center;
+    color: #777;
+    font-size: 12px;
+  }
+</style>
+</head>
+<body>
+  <h1>ЧЕК № {{ invoice_id }}</h1>
+  <p class="meta">от {{ date }}</p>
+
+  <div class="info">
+    <p><strong>Покупатель:</strong> {{ customer }}</p>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Товар / услуга</th>
+        <th>Цена, руб.</th>
+        <th>Кол-во</th>
+        <th>Сумма, руб.</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>{{ product }}</td>
+        <td>{{ price }}</td>
+        <td>{{ qty }}</td>
+        <td>{{ total }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p class="total">Итого: {{ total }} руб.</p>
+
+  <p class="footer">Сформировано автоматически: PDF-чек-мейкер</p>
+</body>
+</html>
